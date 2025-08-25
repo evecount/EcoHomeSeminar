@@ -1,0 +1,314 @@
+"use client";
+
+import { useState, useEffect, useRef, useTransition } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import Image from 'next/image';
+import { Leaf, Droplets, ShieldCheck, Home, Baby, PawPrint, Users, CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Separator } from '@/components/ui/separator';
+import { Label } from '@/components/ui/label';
+import { getTargetedCopy } from '@/app/actions';
+import { useToast } from "@/hooks/use-toast";
+import { cn } from '@/lib/utils';
+
+const registrationFormSchema = z.object({
+  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
+  email: z.string().email({ message: "Please enter a valid email address." }),
+});
+
+const speakers = [
+  {
+    name: 'Dr. Anya Sharma',
+    title: 'Environmental Scientist',
+    bio: 'Dr. Sharma is a leading researcher in indoor air quality, with over 15 years of experience helping families create healthier living spaces.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'professional woman portrait'
+  },
+  {
+    name: 'Ben Carter',
+    title: 'Sustainable Architect',
+    bio: 'Ben designs beautiful, eco-friendly homes using non-toxic materials and energy-efficient principles. He believes sustainability starts at home.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'professional man portrait'
+  },
+  {
+    name: 'Chloe Davis',
+    title: 'Holistic Nutritionist',
+    bio: 'Chloe specializes in how our environment, including our water supply, affects our overall health. She provides practical tips for a purer lifestyle.',
+    image: 'https://placehold.co/400x400.png',
+    hint: 'professional woman portrait smiling'
+  },
+];
+
+const seminarTopics = [
+    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.' },
+    { icon: Droplets, title: 'Cleaner Water', description: 'Understanding water filtration and ensuring your family has access to pure water.' },
+    { icon: ShieldCheck, title: 'Safer Materials', description: 'Identifying and choosing non-toxic furniture, paint, and cleaning supplies.' },
+];
+
+const baseCopy = "Join our free seminar to discover how to transform your home into a healthier, safer, and more sustainable environment. Learn from leading experts about clean air, pure water, and non-toxic materials to enhance your family's well-being and protect the planet.";
+
+type UserProfile = {
+  isHomeowner: boolean;
+  hasChildren: boolean;
+  isExpecting: boolean;
+  hasPets: boolean;
+}
+
+export default function EcoHomePage() {
+  const { toast } = useToast();
+  const registrationRef = useRef<HTMLDivElement>(null);
+  const [isRegistered, setIsRegistered] = useState(false);
+  const [isPending, startTransition] = useTransition();
+
+  const [userProfile, setUserProfile] = useState<UserProfile>({
+    isHomeowner: false,
+    hasChildren: false,
+    isExpecting: false,
+    hasPets: false,
+  });
+
+  const [seminarCopy, setSeminarCopy] = useState(baseCopy);
+  const [isCopyLoading, setIsCopyLoading] = useState(false);
+
+  useEffect(() => {
+    const hasProfileSelections = Object.values(userProfile).some(v => v);
+    if (!hasProfileSelections) {
+      setSeminarCopy(baseCopy);
+      return;
+    }
+
+    setIsCopyLoading(true);
+    startTransition(async () => {
+      const result = await getTargetedCopy({ ...userProfile, baseCopy });
+      if (result.success && result.data) {
+        setSeminarCopy(result.data.targetedCopy);
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: result.error,
+        });
+      }
+      setIsCopyLoading(false);
+    });
+  }, [userProfile, toast]);
+
+  const form = useForm<z.infer<typeof registrationFormSchema>>({
+    resolver: zodResolver(registrationFormSchema),
+    defaultValues: { name: "", email: "" },
+  });
+
+  function onRegisterSubmit(values: z.infer<typeof registrationFormSchema>) {
+    console.log(values); // In a real app, this would submit to a backend.
+    setIsRegistered(true);
+  }
+
+  const handleRegisterClick = () => {
+    registrationRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+  
+  const handleProfileChange = (field: keyof UserProfile, checked: boolean) => {
+    setUserProfile(prev => ({ ...prev, [field]: checked }));
+  };
+
+  const personalizationOptions = [
+    { id: 'isHomeowner', label: 'Homeowner', icon: Home, field: 'isHomeowner' as keyof UserProfile },
+    { id: 'hasChildren', label: 'Have Children', icon: Users, field: 'hasChildren' as keyof UserProfile },
+    { id: 'isExpecting', label: 'Expecting', icon: Baby, field: 'isExpecting' as keyof UserProfile },
+    { id: 'hasPets', label: 'Have Pets', icon: PawPrint, field: 'hasPets' as keyof UserProfile },
+  ];
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <header className="container mx-auto px-4 py-6">
+        <h1 className="text-2xl font-bold text-primary font-headline">EcoHome Seminar</h1>
+      </header>
+
+      <main className="flex-grow">
+        <section className="relative py-20 md:py-32 text-center bg-card">
+          <div className="absolute inset-0">
+            <Image
+              src="https://placehold.co/1600x900.png"
+              alt="A bright, airy, and healthy living room"
+              data-ai-hint="healthy home family"
+              fill
+              className="object-cover opacity-20"
+            />
+             <div className="absolute inset-0 bg-background/50"></div>
+          </div>
+          <div className="container mx-auto px-4 relative">
+            <h2 className="text-4xl md:text-6xl font-headline font-bold mb-4 text-foreground leading-tight">
+              Create a Healthier Home for Your Loved Ones
+            </h2>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
+              A FREE seminar on simple, effective ways to build a non-toxic and sustainable living environment.
+            </p>
+            <Button size="lg" onClick={handleRegisterClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              Register For Free
+            </Button>
+          </div>
+        </section>
+        
+        <section id="personalize" className="py-16 bg-background">
+          <div className="container mx-auto px-4">
+             <div className="text-center mb-12">
+                <h3 className="text-3xl font-headline font-bold mb-2">Get Info Tailored To You</h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Tell us a bit about yourself to get a personalized overview of what you'll learn.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+              {personalizationOptions.map(({ id, label, icon: Icon, field }) => (
+                <div key={id} className="flex items-center">
+                    <Checkbox id={id} onCheckedChange={(checked) => handleProfileChange(field, !!checked)} className="peer hidden" />
+                    <Label htmlFor={id} className="flex flex-col items-center justify-center w-full p-4 text-foreground bg-card rounded-lg border-2 border-muted hover:text-accent-foreground hover:bg-accent/20 peer-data-[state=checked]:border-accent peer-data-[state=checked]:text-accent-foreground peer-data-[state=checked]:bg-accent/20 cursor-pointer transition-colors">
+                        <Icon className="mb-2 h-8 w-8" />
+                        <span className="text-center font-semibold">{label}</span>
+                    </Label>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="details" className="py-16 bg-card">
+          <div className="container mx-auto px-4 text-center">
+            <div className="max-w-3xl mx-auto">
+              <h3 className="text-3xl font-headline font-bold mb-4">Why This Seminar Is For You</h3>
+              {isCopyLoading ? (
+                <div className="space-y-3">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-3/4" />
+                </div>
+              ) : (
+                <p className="text-lg text-muted-foreground whitespace-pre-wrap">{seminarCopy}</p>
+              )}
+            </div>
+          </div>
+        </section>
+        
+        <section id="topics" className="py-16 bg-background">
+            <div className="container mx-auto px-4">
+                <div className="text-center mb-12">
+                    <h3 className="text-3xl font-headline font-bold mb-2">What You&apos;ll Learn</h3>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">Actionable advice from leading experts in health and sustainability.</p>
+                </div>
+                <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    {seminarTopics.map((topic) => (
+                        <div key={topic.title} className="text-center">
+                            <div className="flex justify-center mb-4">
+                                <div className="p-4 bg-primary/20 rounded-full text-primary">
+                                    <topic.icon className="w-8 h-8" />
+                                </div>
+                            </div>
+                            <h4 className="text-xl font-headline font-semibold mb-2">{topic.title}</h4>
+                            <p className="text-muted-foreground">{topic.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section id="speakers" className="py-16 bg-card">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-headline font-bold mb-2">Meet Your Experts</h3>
+              <p className="text-muted-foreground">Learn from the best in the industry.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {speakers.map((speaker) => (
+                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors">
+                  <CardHeader>
+                    <div className="relative w-32 h-32 mx-auto mb-4">
+                        <Image
+                            src={speaker.image}
+                            alt={`Portrait of ${speaker.name}`}
+                            data-ai-hint={speaker.hint}
+                            width={128}
+                            height={128}
+                            className="rounded-full object-cover border-4 border-background"
+                        />
+                    </div>
+                    <CardTitle className="font-headline text-2xl">{speaker.name}</CardTitle>
+                    <CardDescription className="text-accent font-semibold">{speaker.title}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{speaker.bio}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="register" ref={registrationRef} className="py-20 bg-background">
+          <div className="container mx-auto px-4">
+            <Card className="max-w-2xl mx-auto p-8 md:p-12 shadow-lg">
+              {isRegistered ? (
+                 <div className="text-center">
+                    <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
+                    <h3 className="text-3xl font-headline font-bold mb-2">You&apos;re Registered!</h3>
+                    <p className="text-muted-foreground mb-4">Thank you for registering. We&apos;ve sent a confirmation to your email address. We look forward to seeing you at the seminar!</p>
+                    <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | Time: 10:00 AM PST | Location: Online</p>
+                </div>
+              ) : (
+                <>
+                  <div className="text-center mb-8">
+                    <h3 className="text-3xl font-headline font-bold mb-2">Reserve Your FREE Spot Now!</h3>
+                    <p className="text-muted-foreground">Spaces are limited. Register today to secure your attendance.</p>
+                  </div>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onRegisterSubmit)} className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Full Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Jane Doe" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email Address</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="you@example.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
+                        Complete Registration
+                      </Button>
+                    </form>
+                  </Form>
+                </>
+              )}
+            </Card>
+          </div>
+        </section>
+      </main>
+
+      <footer className="py-6 bg-card">
+        <div className="container mx-auto px-4 text-center text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} EcoHome Seminar. All Rights Reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
