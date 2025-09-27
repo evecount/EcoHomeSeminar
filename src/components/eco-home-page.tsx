@@ -191,6 +191,9 @@ export default function EcoHomePage() {
                                 </FormItem>
                               )}
                             />
+                             <p className="text-xs text-muted-foreground text-center px-4">
+                                By registering, you agree to receive essential communications regarding the seminar. We will not share or sell your personal information.
+                            </p>
                             <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
                               Complete Registration
                             </Button>
