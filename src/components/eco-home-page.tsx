@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, ShieldCheck, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -47,7 +47,7 @@ const speakers = [
 const seminarTopics = [
     { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.' },
     { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness." },
-    { icon: ShieldCheck, title: 'Safer Materials', description: 'Identifying and choosing non-toxic furniture, paint, and cleaning supplies.' },
+    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.' },
 ];
 
 const baseCopy = "Join our free seminar to discover how to transform your home into a healthier, safer, and more sustainable environment. Learn from leading experts about clean air, pure water, and non-toxic materials to enhance your family's well-being and protect the planet.";
@@ -321,5 +321,7 @@ export default function EcoHomePage() {
     </div>
   );
 }
+
+    
 
     
