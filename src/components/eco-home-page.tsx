@@ -37,9 +37,9 @@ const speakers = [
     graphic: <SpeakerGraphic1 />,
   },
   {
-    name: 'Anthony Kiong',
+    name: 'AK',
     title: 'GM, Healthy Homes Pte Ltd',
-    bio: 'A consumer electronics industry veteran of 27 years, Anthony is dedicated to bringing technologies that promote healthier living into everyday homes.',
+    bio: 'A consumer electronics industry veteran of 27 years, AK is dedicated to bringing technologies that promote healthier living into everyday homes.',
     graphic: <SpeakerGraphic2 />,
   },
   {
@@ -261,7 +261,7 @@ export default function EcoHomePage() {
                               )}
                             />
                              <p className="text-xs text-muted-foreground text-center px-4">
-                                By registering, you agree to receive essential communications for this seminar only. We will not share or sell your personal information.
+                                We'll only contact you with essential communications about this one seminar. We will not share or sell your personal information.
                             </p>
                             <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
                               Complete Registration
@@ -462,4 +462,6 @@ export default function EcoHomePage() {
 }
 
     
+    
+
     
