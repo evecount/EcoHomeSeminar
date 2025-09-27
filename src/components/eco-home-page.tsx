@@ -12,7 +12,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import { getTargetedCopy } from '@/app/actions';
 import { useToast } from "@/hooks/use-toast";
@@ -128,8 +127,15 @@ export default function EcoHomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 py-6">
-        <h1 className="text-2xl font-bold text-primary font-headline">EcoHome Seminar</h1>
+       <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm">
+        <div className="container mx-auto px-4">
+          <div className="flex h-16 items-center justify-between">
+            <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar</h1>
+            <Button size="sm" onClick={handleRegisterClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              Register Now
+            </Button>
+          </div>
+        </div>
       </header>
 
       <main className="flex-grow">
@@ -157,26 +163,6 @@ export default function EcoHomePage() {
           </div>
         </section>
         
-        <section id="personalize" className="py-16 bg-background">
-          <div className="container mx-auto px-4">
-             <div className="text-center mb-12">
-                <h3 className="text-3xl font-headline font-bold mb-2">Get Info Tailored To You</h3>
-                <p className="text-muted-foreground max-w-2xl mx-auto">Tell us a bit about yourself to get a personalized overview of what you'll learn.</p>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              {personalizationOptions.map(({ id, label, icon: Icon, field }) => (
-                <div key={id} className="flex items-center">
-                    <Checkbox id={id} onCheckedChange={(checked) => handleProfileChange(field, !!checked)} className="peer hidden" />
-                    <Label htmlFor={id} className="flex flex-col items-center justify-center w-full p-4 text-foreground bg-card rounded-lg border-2 border-muted hover:text-accent-foreground hover:bg-accent/20 peer-data-[state=checked]:border-accent peer-data-[state=checked]:text-accent-foreground peer-data-[state=checked]:bg-accent/20 cursor-pointer transition-colors">
-                        <Icon className="mb-2 h-8 w-8" />
-                        <span className="text-center font-semibold">{label}</span>
-                    </Label>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="details" className="py-16 bg-card">
           <div className="container mx-auto px-4 text-center">
             <div className="max-w-3xl mx-auto">
@@ -202,7 +188,7 @@ export default function EcoHomePage() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                     {seminarTopics.map((topic) => (
-                        <div key={topic.title} className="text-center">
+                        <div key={topic.title} className="text-center p-6 rounded-lg hover:bg-card transition-colors">
                             <div className="flex justify-center mb-4">
                                 <div className="p-4 bg-primary/20 rounded-full text-primary">
                                     <topic.icon className="w-8 h-8" />
@@ -249,58 +235,74 @@ export default function EcoHomePage() {
         </section>
 
         <section id="register" ref={registrationRef} className="py-20 bg-background">
-          <div className="container mx-auto px-4">
-            <Card className="max-w-2xl mx-auto p-8 md:p-12 shadow-lg">
-              {isRegistered ? (
-                 <div className="text-center">
-                    <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
-                    <h3 className="text-3xl font-headline font-bold mb-2">You&apos;re Registered!</h3>
-                    <p className="text-muted-foreground mb-4">Thank you for registering. We&apos;ve sent a confirmation to your email address. We look forward to seeing you at the seminar!</p>
-                    <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | Time: 10:00 AM PST | Location: Online</p>
+            <div className="container mx-auto px-4">
+                 <div className="text-center mb-12">
+                    <h3 className="text-3xl font-headline font-bold mb-2">Get Info Tailored To You</h3>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">Tell us a bit about yourself to get a personalized overview of what you&apos;ll learn.</p>
                 </div>
-              ) : (
-                <>
-                  <div className="text-center mb-8">
-                    <h3 className="text-3xl font-headline font-bold mb-2">Reserve Your FREE Spot Now!</h3>
-                    <p className="text-muted-foreground">Spaces are limited. Register today to secure your attendance.</p>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16">
+                  {personalizationOptions.map(({ id, label, icon: Icon, field }) => (
+                    <div key={id} className="flex items-center">
+                        <Checkbox id={id} onCheckedChange={(checked) => handleProfileChange(field, !!checked)} className="peer hidden" />
+                        <Label htmlFor={id} className="flex flex-col items-center justify-center w-full p-4 text-foreground bg-card rounded-lg border-2 border-muted hover:text-accent-foreground hover:bg-accent/20 peer-data-[state=checked]:border-accent peer-data-[state=checked]:text-accent-foreground peer-data-[state=checked]:bg-accent/20 cursor-pointer transition-colors">
+                            <Icon className="mb-2 h-8 w-8" />
+                            <span className="text-center font-semibold">{label}</span>
+                        </Label>
+                    </div>
+                  ))}
+                </div>
+            
+              <Card className="max-w-2xl mx-auto p-8 md:p-12 shadow-lg">
+                {isRegistered ? (
+                   <div className="text-center">
+                      <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
+                      <h3 className="text-3xl font-headline font-bold mb-2">You&apos;re Registered!</h3>
+                      <p className="text-muted-foreground mb-4">Thank you for registering. We&apos;ve sent a confirmation to your email address. We look forward to seeing you at the seminar!</p>
+                      <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | Time: 10:00 AM PST | Location: Online</p>
                   </div>
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onRegisterSubmit)} className="space-y-6">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Full Name</FormLabel>
-                            <FormControl>
-                              <Input placeholder="Jane Doe" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Email Address</FormLabel>
-                            <FormControl>
-                              <Input type="email" placeholder="you@example.com" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
-                        Complete Registration
-                      </Button>
-                    </form>
-                  </Form>
-                </>
-              )}
-            </Card>
-          </div>
+                ) : (
+                  <>
+                    <div className="text-center mb-8">
+                      <h3 className="text-3xl font-headline font-bold mb-2">Reserve Your FREE Spot Now!</h3>
+                      <p className="text-muted-foreground">Spaces are limited. Register today to secure your attendance.</p>
+                    </div>
+                    <Form {...form}>
+                      <form onSubmit={form.handleSubmit(onRegisterSubmit)} className="space-y-6">
+                        <FormField
+                          control={form.control}
+                          name="name"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Full Name</FormLabel>
+                              <FormControl>
+                                <Input placeholder="Jane Doe" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="email"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Email Address</FormLabel>
+                              <FormControl>
+                                <Input type="email" placeholder="you@example.com" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
+                          Complete Registration
+                        </Button>
+                      </form>
+                    </Form>
+                  </>
+                )}
+              </Card>
+            </div>
         </section>
       </main>
 
