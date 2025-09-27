@@ -46,7 +46,7 @@ const speakers = [
 
 const seminarTopics = [
     { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.' },
-    { icon: Droplets, title: 'Cleaner Water', description: 'Understanding water filtration and ensuring your family has access to pure water.' },
+    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness." },
     { icon: ShieldCheck, title: 'Safer Materials', description: 'Identifying and choosing non-toxic furniture, paint, and cleaning supplies.' },
 ];
 
@@ -321,3 +321,5 @@ export default function EcoHomePage() {
     </div>
   );
 }
+
+    
