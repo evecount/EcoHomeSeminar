@@ -63,7 +63,7 @@ type UserProfile = {
 
 export default function EcoHomePage() {
   const { toast } = useToast();
-  const registrationRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
   const [isRegistered, setIsRegistered] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -111,7 +111,7 @@ export default function EcoHomePage() {
   }
 
   const handleRegisterClick = () => {
-    registrationRef.current?.scrollIntoView({ behavior: 'smooth' });
+    heroRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
   
   const handleProfileChange = (field: keyof UserProfile, checked: boolean) => {
@@ -139,34 +139,92 @@ export default function EcoHomePage() {
       </header>
 
       <main className="flex-grow">
-        <section className="relative py-20 md:py-32 text-center bg-card">
-          <div className="absolute inset-0">
-            <Image
-              src="https://placehold.co/1600x900.png"
-              alt="A bright, airy, and healthy living room"
-              data-ai-hint="healthy home family"
-              fill
-              className="object-cover opacity-20"
-            />
-             <div className="absolute inset-0 bg-background/50"></div>
-          </div>
-          <div className="container mx-auto px-4 relative">
-            <h2 className="text-4xl md:text-6xl font-headline font-bold mb-4 text-foreground leading-tight">
-              Create a Healthier Home for Your Loved Ones
-            </h2>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
-              A FREE seminar on simple, effective ways to build a non-toxic and sustainable living environment.
-            </p>
-            <Button size="lg" onClick={handleRegisterClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
-              Register For Free
-            </Button>
+        <section ref={heroRef} id="register" className="py-20 md:py-24 bg-card">
+          <div className="container mx-auto px-4">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="text-center md:text-left">
+                <h2 className="text-4xl md:text-6xl font-headline font-bold mb-4 text-foreground leading-tight">
+                  Create a Healthier Home for Your Loved Ones
+                </h2>
+                <p className="text-lg md:text-xl max-w-2xl mx-auto md:mx-0 text-muted-foreground mb-8">
+                  A FREE seminar on simple, effective ways to build a non-toxic and sustainable living environment.
+                </p>
+              </div>
+              <div>
+                <Card className="p-8 md:p-10 shadow-2xl">
+                    {isRegistered ? (
+                      <div className="text-center">
+                          <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
+                          <h3 className="text-3xl font-headline font-bold mb-2">You're Registered!</h3>
+                          <p className="text-muted-foreground mb-4">Thank you! We've sent a confirmation to your email. We look forward to seeing you at the seminar!</p>
+                          <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | 10:00 AM PST | Online</p>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="text-center mb-8">
+                          <h3 className="text-3xl font-headline font-bold mb-2">Reserve Your FREE Spot!</h3>
+                          <p className="text-muted-foreground">Spaces are limited. Register today.</p>
+                        </div>
+                        <Form {...form}>
+                          <form onSubmit={form.handleSubmit(onRegisterSubmit)} className="space-y-6">
+                            <FormField
+                              control={form.control}
+                              name="name"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>Full Name</FormLabel>
+                                  <FormControl>
+                                    <Input placeholder="Jane Doe" {...field} />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                            <FormField
+                              control={form.control}
+                              name="email"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel>Email Address</FormLabel>
+                                  <FormControl>
+                                    <Input type="email" placeholder="you@example.com" {...field} />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                            <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
+                              Complete Registration
+                            </Button>
+                          </form>
+                        </Form>
+                      </>
+                    )}
+                </Card>
+              </div>
+            </div>
           </div>
         </section>
         
-        <section id="details" className="py-16 bg-card">
-          <div className="container mx-auto px-4 text-center">
-            <div className="max-w-3xl mx-auto">
-              <h3 className="text-3xl font-headline font-bold mb-4">Why This Seminar Is For You</h3>
+        <section id="details" className="py-16 bg-background">
+          <div className="container mx-auto px-4">
+             <div className="text-center mb-12">
+                <h3 className="text-3xl font-headline font-bold mb-2">Get Info Tailored To You</h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">Tell us a bit about yourself to get a personalized overview of what you'll learn.</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
+              {personalizationOptions.map(({ id, label, icon: Icon, field }) => (
+                <div key={id} className="flex items-center">
+                    <Checkbox id={id} onCheckedChange={(checked) => handleProfileChange(field, !!checked)} className="peer hidden" />
+                    <Label htmlFor={id} className="flex flex-col items-center justify-center w-full p-4 text-foreground bg-card rounded-lg border-2 border-muted hover:text-accent-foreground hover:bg-accent/20 peer-data-[state=checked]:border-accent peer-data-[state=checked]:text-accent-foreground peer-data-[state=checked]:bg-accent/20 cursor-pointer transition-colors">
+                        <Icon className="mb-2 h-8 w-8" />
+                        <span className="text-center font-semibold">{label}</span>
+                    </Label>
+                </div>
+              ))}
+            </div>
+            <div className="max-w-3xl mx-auto text-center">
+              <h4 className="text-2xl font-headline font-bold mb-4">Why This Seminar Is For You</h4>
               {isCopyLoading ? (
                 <div className="space-y-3">
                   <Skeleton className="h-4 w-full" />
@@ -180,15 +238,15 @@ export default function EcoHomePage() {
           </div>
         </section>
         
-        <section id="topics" className="py-16 bg-background">
+        <section id="topics" className="py-16 bg-card">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <h3 className="text-3xl font-headline font-bold mb-2">What You&apos;ll Learn</h3>
+                    <h3 className="text-3xl font-headline font-bold mb-2">What You'll Learn</h3>
                     <p className="text-muted-foreground max-w-2xl mx-auto">Actionable advice from leading experts in health and sustainability.</p>
                 </div>
                 <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                     {seminarTopics.map((topic) => (
-                        <div key={topic.title} className="text-center p-6 rounded-lg hover:bg-card transition-colors">
+                        <div key={topic.title} className="text-center p-6 rounded-lg hover:bg-background transition-colors">
                             <div className="flex justify-center mb-4">
                                 <div className="p-4 bg-primary/20 rounded-full text-primary">
                                     <topic.icon className="w-8 h-8" />
@@ -202,7 +260,7 @@ export default function EcoHomePage() {
             </div>
         </section>
 
-        <section id="speakers" className="py-16 bg-card">
+        <section id="speakers" className="py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-headline font-bold mb-2">Meet Your Experts</h3>
@@ -210,7 +268,7 @@ export default function EcoHomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {speakers.map((speaker) => (
-                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors">
+                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors bg-card">
                   <CardHeader>
                     <div className="relative w-32 h-32 mx-auto mb-4">
                         <Image
@@ -232,77 +290,6 @@ export default function EcoHomePage() {
               ))}
             </div>
           </div>
-        </section>
-
-        <section id="register" ref={registrationRef} className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-                 <div className="text-center mb-12">
-                    <h3 className="text-3xl font-headline font-bold mb-2">Get Info Tailored To You</h3>
-                    <p className="text-muted-foreground max-w-2xl mx-auto">Tell us a bit about yourself to get a personalized overview of what you&apos;ll learn.</p>
-                </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16">
-                  {personalizationOptions.map(({ id, label, icon: Icon, field }) => (
-                    <div key={id} className="flex items-center">
-                        <Checkbox id={id} onCheckedChange={(checked) => handleProfileChange(field, !!checked)} className="peer hidden" />
-                        <Label htmlFor={id} className="flex flex-col items-center justify-center w-full p-4 text-foreground bg-card rounded-lg border-2 border-muted hover:text-accent-foreground hover:bg-accent/20 peer-data-[state=checked]:border-accent peer-data-[state=checked]:text-accent-foreground peer-data-[state=checked]:bg-accent/20 cursor-pointer transition-colors">
-                            <Icon className="mb-2 h-8 w-8" />
-                            <span className="text-center font-semibold">{label}</span>
-                        </Label>
-                    </div>
-                  ))}
-                </div>
-            
-              <Card className="max-w-2xl mx-auto p-8 md:p-12 shadow-lg">
-                {isRegistered ? (
-                   <div className="text-center">
-                      <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
-                      <h3 className="text-3xl font-headline font-bold mb-2">You&apos;re Registered!</h3>
-                      <p className="text-muted-foreground mb-4">Thank you for registering. We&apos;ve sent a confirmation to your email address. We look forward to seeing you at the seminar!</p>
-                      <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | Time: 10:00 AM PST | Location: Online</p>
-                  </div>
-                ) : (
-                  <>
-                    <div className="text-center mb-8">
-                      <h3 className="text-3xl font-headline font-bold mb-2">Reserve Your FREE Spot Now!</h3>
-                      <p className="text-muted-foreground">Spaces are limited. Register today to secure your attendance.</p>
-                    </div>
-                    <Form {...form}>
-                      <form onSubmit={form.handleSubmit(onRegisterSubmit)} className="space-y-6">
-                        <FormField
-                          control={form.control}
-                          name="name"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Full Name</FormLabel>
-                              <FormControl>
-                                <Input placeholder="Jane Doe" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="email"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Email Address</FormLabel>
-                              <FormControl>
-                                <Input type="email" placeholder="you@example.com" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
-                          Complete Registration
-                        </Button>
-                      </form>
-                    </Form>
-                  </>
-                )}
-              </Card>
-            </div>
         </section>
       </main>
 
