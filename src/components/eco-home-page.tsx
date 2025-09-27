@@ -46,9 +46,9 @@ const speakers = [
 ];
 
 const seminarTopics = [
-    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.epa.gov/indoor-air-quality-iaq/introduction-indoor-air-quality' },
+    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.nea.gov.sg/our-services/pollution-control/air-pollution/indoor-air-quality' },
     { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
-    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.healthline.com/health/does-steam-cleaning-kill-viruses' },
+    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.straitstimes.com/life/home-design/steam-cleaners-a-breath-of-fresh-air' },
 ];
 
 const baseCopy = "Join our free seminar to discover how to transform your home into a healthier, safer, and more sustainable environment. Learn from leading experts about clean air, pure water, and non-toxic materials to enhance your family's well-being and protect the planet.";
