@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { HeroGraphic, SpeakerGraphic1, SpeakerGraphic2, SpeakerGraphic3 } from './eco-graphics';
 import Link from 'next/link';
 import placeholderImages from '@/app/lib/placeholder-images.json';
+import { JoinDialog } from './join-dialog';
 
 const registrationFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -80,11 +81,15 @@ type UserProfile = {
   hasPets: boolean;
 }
 
+type DialogMode = 'speaker' | 'partner' | null;
+
 export default function EcoHomePage() {
   const { toast } = useToast();
   const heroRef = useRef<HTMLDivElement>(null);
   const [isRegistered, setIsRegistered] = useState(false);
   const [isPending, startTransition] = useTransition();
+
+  const [dialogMode, setDialogMode] = useState<DialogMode>(null);
 
   const [userProfile, setUserProfile] = useState<UserProfile>({
     isHomeowner: false,
@@ -127,10 +132,23 @@ export default function EcoHomePage() {
   function onRegisterSubmit(values: z.infer<typeof registrationFormSchema>) {
     console.log(values); // In a real app, this would submit to a backend.
     setIsRegistered(true);
+    toast({
+      title: "Registration Submitted!",
+      description: "We've received your registration details.",
+    });
   }
   
   const handleProfileChange = (field: keyof UserProfile, checked: boolean) => {
     setUserProfile(prev => ({ ...prev, [field]: checked }));
+  };
+
+  const handleInquirySubmit = (values: { name: string; email: string; message: string; }) => {
+    console.log(`New inquiry for ${dialogMode}:`, values); // In a real app, this would submit to a backend.
+    setDialogMode(null);
+    toast({
+      title: "Inquiry Sent!",
+      description: "Thank you for your interest. We'll be in touch with you shortly.",
+    });
   };
 
   const personalizationOptions = [
@@ -355,7 +373,7 @@ export default function EcoHomePage() {
                 </div>
                 <h4 className="text-2xl font-headline font-bold mb-2">Apply as a Speaker</h4>
                 <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
-                <Button variant="outline">Learn More &rarr;</Button>
+                <Button variant="outline" onClick={() => setDialogMode('speaker')}>Learn More &rarr;</Button>
               </Card>
               <Card className="p-8 flex flex-col items-start text-left">
                 <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
@@ -363,13 +381,20 @@ export default function EcoHomePage() {
                 </div>
                 <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
                 <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community in Singapore and showcase your products or services.</p>
-                <Button variant="outline">Contact Us &rarr;</Button>
+                <Button variant="outline" onClick={() => setDialogMode('partner')}>Contact Us &rarr;</Button>
               </Card>
             </div>
           </div>
         </section>
 
       </main>
+
+      <JoinDialog
+        mode={dialogMode}
+        open={!!dialogMode}
+        onOpenChange={(open) => !open && setDialogMode(null)}
+        onSubmit={handleInquirySubmit}
+      />
 
       <footer className="py-6 bg-background">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
