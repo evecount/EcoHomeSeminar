@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { getTargetedCopy } from '@/app/actions';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
+import { HeroGraphic, SpeakerGraphic1, SpeakerGraphic2, SpeakerGraphic3 } from './eco-graphics';
 
 const registrationFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -27,22 +28,19 @@ const speakers = [
     name: 'Dr. Anya Sharma',
     title: 'Environmental Scientist',
     bio: 'Dr. Sharma is a leading researcher in indoor air quality, with over 15 years of experience helping families create healthier living spaces.',
-    image: 'https://placehold.co/400x400.png',
-    hint: 'professional woman portrait'
+    graphic: <SpeakerGraphic1 />,
   },
   {
     name: 'Ben Carter',
     title: 'Sustainable Architect',
     bio: 'Ben designs beautiful, eco-friendly homes using non-toxic materials and energy-efficient principles. He believes sustainability starts at home.',
-    image: 'https://placehold.co/400x400.png',
-    hint: 'professional man portrait'
+    graphic: <SpeakerGraphic2 />,
   },
   {
     name: 'Chloe Davis',
     title: 'Holistic Nutritionist',
     bio: 'Chloe specializes in how our environment, including our water supply, affects our overall health. She provides practical tips for a purer lifestyle.',
-    image: 'https://placehold.co/400x400.png',
-    hint: 'professional woman portrait smiling'
+    graphic: <SpeakerGraphic3 />,
   },
 ];
 
@@ -139,6 +137,9 @@ export default function EcoHomePage() {
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="text-center md:text-left">
+                 <div className="md:hidden mb-8">
+                  <HeroGraphic />
+                </div>
                 <h2 className="text-4xl md:text-6xl font-headline font-bold mb-4 text-foreground leading-tight">
                   Create a Healthier Home for Your Loved Ones
                 </h2>
@@ -264,20 +265,15 @@ export default function EcoHomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {speakers.map((speaker) => (
-                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors bg-card">
-                  <CardHeader>
-                    <div className="relative w-32 h-32 mx-auto mb-4">
-                        <Image
-                            src={speaker.image}
-                            alt={`Portrait of ${speaker.name}`}
-                            data-ai-hint={speaker.hint}
-                            width={128}
-                            height={128}
-                            className="rounded-full object-cover border-4 border-background"
-                        />
+                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors bg-card overflow-hidden">
+                  <CardHeader className="p-0">
+                    <div className="w-full h-48 flex items-center justify-center bg-primary/10">
+                        {speaker.graphic}
                     </div>
-                    <CardTitle className="font-headline text-2xl">{speaker.name}</CardTitle>
-                    <CardDescription className="text-accent font-semibold">{speaker.title}</CardDescription>
+                     <div className="p-6">
+                        <CardTitle className="font-headline text-2xl">{speaker.name}</CardTitle>
+                        <CardDescription className="text-accent font-semibold">{speaker.title}</CardDescription>
+                    </div>
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground">{speaker.bio}</p>
