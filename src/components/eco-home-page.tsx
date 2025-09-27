@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef, useTransition } from 'react';
@@ -192,7 +193,7 @@ export default function EcoHomePage() {
                               )}
                             />
                              <p className="text-xs text-muted-foreground text-center px-4">
-                                By registering, you agree to receive essential communications regarding the seminar. We will not share or sell your personal information.
+                                By registering, you agree to receive essential communications for this seminar only. We will not share or sell your personal information.
                             </p>
                             <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
                               Complete Registration
@@ -325,3 +326,5 @@ export default function EcoHomePage() {
     </div>
   );
 }
+
+    
