@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -54,6 +54,13 @@ const seminarTopics = [
     { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.nea.gov.sg/our-services/pollution-control/air-pollution/indoor-air-quality' },
     { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
     { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.straitstimes.com/life/home-design/steam-cleaners-a-breath-of-fresh-air' },
+];
+
+const eventDetails = [
+  { icon: Clock, label: "Duration", value: "1 Hour" },
+  { icon: UsersRound, label: "Speakers", value: "3 Experts" },
+  { icon: MapPin, label: "Venue", value: "Central Singapore" },
+  { icon: Presentation, label: "Format", value: "In-Person Seminar" },
 ];
 
 const technologies = [
@@ -269,6 +276,20 @@ export default function EcoHomePage() {
           </div>
         </section>
         
+        <section id="event-details" className="bg-primary text-primary-foreground py-12">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              {eventDetails.map((detail) => (
+                <div key={detail.label} className="flex flex-col items-center">
+                  <detail.icon className="w-8 h-8 mb-2 opacity-80" />
+                  <p className="text-sm uppercase font-bold tracking-wider opacity-80">{detail.label}</p>
+                  <p className="text-xl font-headline font-semibold">{detail.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="details" className="py-16 bg-background">
           <div className="container mx-auto px-4">
              <div className="text-center mb-12">
@@ -439,3 +460,5 @@ export default function EcoHomePage() {
     </div>
   );
 }
+
+    
