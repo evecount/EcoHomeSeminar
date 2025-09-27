@@ -21,6 +21,8 @@ import { HeroGraphic, SpeakerGraphic1, SpeakerGraphic2, SpeakerGraphic3 } from '
 import Link from 'next/link';
 import placeholderImages from '@/app/lib/placeholder-images.json';
 import { JoinDialog } from './join-dialog';
+import { StickyBrochureBanner } from './sticky-brochure-banner';
+import { BrochureDialog } from './brochure-dialog';
 
 const registrationFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -88,6 +90,8 @@ export default function EcoHomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const [isRegistered, setIsRegistered] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const [showStickyBanner, setShowStickyBanner] = useState(false);
+  const [isBrochureDialogOpen, setIsBrochureDialogOpen] = useState(false);
 
   const [dialogMode, setDialogMode] = useState<DialogMode>(null);
 
@@ -100,6 +104,17 @@ export default function EcoHomePage() {
 
   const [seminarCopy, setSeminarCopy] = useState(baseCopy);
   const [isCopyLoading, setIsCopyLoading] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (heroRef.current) {
+        const { bottom } = heroRef.current.getBoundingClientRect();
+        setShowStickyBanner(bottom < 0);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const hasProfileSelections = Object.values(userProfile).some(v => v);
@@ -143,11 +158,20 @@ export default function EcoHomePage() {
   };
 
   const handleInquirySubmit = (values: { name: string; email: string; message: string; }) => {
-    console.log(`New inquiry for ${dialogMode}:`, values); // In a real app, this would submit to a backend.
+    console.log(`New inquiry for ${dialogMode}:`, values);
     setDialogMode(null);
     toast({
       title: "Inquiry Sent!",
       description: "Thank you for your interest. We'll be in touch with you shortly.",
+    });
+  };
+
+  const handleBrochureSubmit = (values: { name: string; email: string }) => {
+    console.log("Brochure request:", values);
+    setIsBrochureDialogOpen(false);
+    toast({
+      title: "Thank You!",
+      description: "The brochure will be sent to your email address shortly.",
     });
   };
 
@@ -394,6 +418,17 @@ export default function EcoHomePage() {
         open={!!dialogMode}
         onOpenChange={(open) => !open && setDialogMode(null)}
         onSubmit={handleInquirySubmit}
+      />
+
+      <BrochureDialog
+        open={isBrochureDialogOpen}
+        onOpenChange={setIsBrochureDialogOpen}
+        onSubmit={handleBrochureSubmit}
+      />
+
+      <StickyBrochureBanner
+        show={showStickyBanner}
+        onOpenDialog={() => setIsBrochureDialogOpen(true)}
       />
 
       <footer className="py-6 bg-background">
