@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, ShieldCheck, Home, Baby, PawPrint, Users, CheckCircle2 } from 'lucide-react';
+import { Leaf, Droplets, ShieldCheck, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -109,10 +109,6 @@ export default function EcoHomePage() {
     console.log(values); // In a real app, this would submit to a backend.
     setIsRegistered(true);
   }
-
-  const handleRegisterClick = () => {
-    heroRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
   
   const handleProfileChange = (field: keyof UserProfile, checked: boolean) => {
     setUserProfile(prev => ({ ...prev, [field]: checked }));
@@ -131,7 +127,7 @@ export default function EcoHomePage() {
         <div className="container mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
             <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar</h1>
-            <Button size="sm" onClick={handleRegisterClick} className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button size="sm" onClick={() => heroRef.current?.scrollIntoView({ behavior: 'smooth' })} className="bg-accent text-accent-foreground hover:bg-accent/90">
               Register Now
             </Button>
           </div>
@@ -291,9 +287,37 @@ export default function EcoHomePage() {
             </div>
           </div>
         </section>
+
+        <section id="join" className="py-16 bg-card">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-headline font-bold mb-2">Join Our Stage</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Are you a service-based expert ready to share your knowledge? We're looking for speakers and partners.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <Card className="p-8 flex flex-col items-start text-left bg-background">
+                <div className="p-3 bg-accent/20 rounded-full text-accent mb-4">
+                    <Mic className="w-8 h-8" />
+                </div>
+                <h4 className="text-2xl font-headline font-bold mb-2">Apply as a Speaker</h4>
+                <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
+                <Button variant="outline">Learn More &rarr;</Button>
+              </Card>
+              <Card className="p-8 flex flex-col items-start text-left bg-background">
+                <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
+                    <Handshake className="w-8 h-8" />
+                </div>
+                <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
+                <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community and showcase your products or services.</p>
+                <Button variant="outline">Contact Us &rarr;</Button>
+              </Card>
+            </div>
+          </div>
+        </section>
+
       </main>
 
-      <footer className="py-6 bg-card">
+      <footer className="py-6 bg-background">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} EcoHome Seminar. All Rights Reserved.</p>
         </div>
