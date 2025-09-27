@@ -33,9 +33,9 @@ const speakers = [
     graphic: <SpeakerGraphic1 />,
   },
   {
-    name: 'Ben Carter',
-    title: 'Sustainable Architect',
-    bio: 'Ben designs beautiful, eco-friendly homes using non-toxic materials and energy-efficient principles. He believes sustainability starts at home.',
+    name: 'Anthony Kiong',
+    title: 'GM, Healthy Homes Pte Ltd',
+    bio: 'A consumer electronics industry veteran of 27 years, Anthony is dedicated to bringing technologies that promote healthier living into everyday homes.',
     graphic: <SpeakerGraphic2 />,
   },
   {
@@ -326,3 +326,5 @@ export default function EcoHomePage() {
     </div>
   );
 }
+
+    
