@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { HeroGraphic, SpeakerGraphic1, SpeakerGraphic2, SpeakerGraphic3 } from './eco-graphics';
 import Link from 'next/link';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 const registrationFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -51,6 +52,24 @@ const seminarTopics = [
     { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
     { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.straitstimes.com/life/home-design/steam-cleaners-a-breath-of-fresh-air' },
 ];
+
+const technologies = [
+  {
+    name: 'Rainbow Cleaning Systems',
+    description: 'A unique water-based filtration system that traps dirt and airborne particles, leaving your home environment cleaner and fresher.',
+    logo: placeholderImages.sponsor_rainbow,
+  },
+  {
+    name: 'Thermostar',
+    description: 'Harness the power of dry steam for deep cleaning and sanitization without any chemical detergents. Ideal for kitchens, bathrooms, and more.',
+    logo: placeholderImages.sponsor_thermostar,
+  },
+  {
+    name: 'HH Lifestyle',
+    description: 'A curated selection of innovative products and solutions designed to promote a healthier, more sustainable lifestyle for modern families.',
+    logo: placeholderImages.sponsor_hhlifestyle,
+  }
+]
 
 const baseCopy = "Join our free seminar to discover how to transform your home into a healthier, safer, and more sustainable environment. Learn from leading experts about clean air, pure water, and non-toxic materials to enhance your family's well-being and protect the planet.";
 
@@ -289,14 +308,48 @@ export default function EcoHomePage() {
           </div>
         </section>
 
-        <section id="join" className="py-16 bg-card">
+        <section id="technologies" className="py-16 bg-card">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <div className="inline-block bg-primary/20 text-primary p-3 rounded-full mb-4">
+                  <Zap className="w-8 h-8" />
+              </div>
+              <h3 className="text-3xl font-headline font-bold mb-2">Featured Technologies</h3>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Discover the innovative systems our experts will be demonstrating.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {technologies.map((tech) => (
+                <Card key={tech.name} className="flex flex-col text-center bg-background p-6">
+                   <CardHeader className="p-0">
+                      <div className="relative h-24 mb-4 w-full">
+                        <Image
+                            src={tech.logo.src}
+                            alt={`${tech.name} logo`}
+                            fill
+                            style={{ objectFit: 'contain' }}
+                            data-ai-hint={tech.logo.hint}
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </div>
+                      <CardTitle className="font-headline text-xl mb-2">{tech.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-0 flex-grow">
+                    <p className="text-muted-foreground">{tech.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="join" className="py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-headline font-bold mb-2">Join Our Stage</h3>
               <p className="text-muted-foreground max-w-2xl mx-auto">Are you a service-based expert in Singapore ready to share your knowledge? We're looking for speakers and partners.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Card className="p-8 flex flex-col items-start text-left bg-background">
+              <Card className="p-8 flex flex-col items-start text-left">
                 <div className="p-3 bg-accent/20 rounded-full text-accent mb-4">
                     <Mic className="w-8 h-8" />
                 </div>
@@ -304,7 +357,7 @@ export default function EcoHomePage() {
                 <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
                 <Button variant="outline">Learn More &rarr;</Button>
               </Card>
-              <Card className="p-8 flex flex-col items-start text-left bg-background">
+              <Card className="p-8 flex flex-col items-start text-left">
                 <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
                     <Handshake className="w-8 h-8" />
                 </div>
@@ -326,5 +379,3 @@ export default function EcoHomePage() {
     </div>
   );
 }
-
-    
