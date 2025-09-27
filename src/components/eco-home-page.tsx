@@ -17,6 +17,7 @@ import { getTargetedCopy } from '@/app/actions';
 import { useToast } from "@/hooks/use-toast";
 import { cn } from '@/lib/utils';
 import { HeroGraphic, SpeakerGraphic1, SpeakerGraphic2, SpeakerGraphic3 } from './eco-graphics';
+import Link from 'next/link';
 
 const registrationFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -45,9 +46,9 @@ const speakers = [
 ];
 
 const seminarTopics = [
-    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.' },
-    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness." },
-    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.' },
+    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.epa.gov/indoor-air-quality-iaq/introduction-indoor-air-quality' },
+    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
+    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.healthline.com/health/does-steam-cleaning-kill-viruses' },
 ];
 
 const baseCopy = "Join our free seminar to discover how to transform your home into a healthier, safer, and more sustainable environment. Learn from leading experts about clean air, pure water, and non-toxic materials to enhance your family's well-being and protect the planet.";
@@ -243,15 +244,15 @@ export default function EcoHomePage() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                     {seminarTopics.map((topic) => (
-                        <div key={topic.title} className="text-center p-6 rounded-lg hover:bg-background transition-colors">
-                            <div className="flex justify-center mb-4">
-                                <div className="p-4 bg-primary/20 rounded-full text-primary">
-                                    <topic.icon className="w-8 h-8" />
-                                </div>
-                            </div>
-                            <h4 className="text-xl font-headline font-semibold mb-2">{topic.title}</h4>
-                            <p className="text-muted-foreground">{topic.description}</p>
-                        </div>
+                      <Link key={topic.title} href={topic.href} target="_blank" rel="noopener noreferrer" className="block text-center p-6 rounded-lg hover:bg-background transition-colors hover:shadow-lg">
+                          <div className="flex justify-center mb-4">
+                              <div className="p-4 bg-primary/20 rounded-full text-primary">
+                                  <topic.icon className="w-8 h-8" />
+                              </div>
+                          </div>
+                          <h4 className="text-xl font-headline font-semibold mb-2">{topic.title}</h4>
+                          <p className="text-muted-foreground">{topic.description}</p>
+                      </Link>
                     ))}
                 </div>
             </div>
@@ -321,7 +322,3 @@ export default function EcoHomePage() {
     </div>
   );
 }
-
-    
-
-    
