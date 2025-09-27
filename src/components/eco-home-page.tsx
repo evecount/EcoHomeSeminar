@@ -27,9 +27,9 @@ const registrationFormSchema = z.object({
 
 const speakers = [
   {
-    name: 'Dr. Anya Sharma',
-    title: 'Environmental Scientist',
-    bio: 'Dr. Sharma is a leading researcher in indoor air quality, with over 15 years of experience helping families create healthier living spaces.',
+    name: 'Andrew Wei',
+    title: 'Indoor Environment Specialist',
+    bio: 'Andrew is a leading consultant on indoor air quality, with over 15 years of experience helping families in Singapore create healthier living spaces.',
     graphic: <SpeakerGraphic1 />,
   },
   {
@@ -39,9 +39,9 @@ const speakers = [
     graphic: <SpeakerGraphic2 />,
   },
   {
-    name: 'Chloe Davis',
-    title: 'Holistic Nutritionist',
-    bio: 'Chloe specializes in how our environment, including our water supply, affects our overall health. She provides practical tips for a purer lifestyle.',
+    name: 'Cindy Chia',
+    title: 'Home Wellness Advocate',
+    bio: 'Cindy specializes in practical, chemical-free home solutions. She provides actionable tips for a purer, healthier lifestyle using everyday technology.',
     graphic: <SpeakerGraphic3 />,
   },
 ];
@@ -326,5 +326,3 @@ export default function EcoHomePage() {
     </div>
   );
 }
-
-    
