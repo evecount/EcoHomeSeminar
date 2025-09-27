@@ -3,8 +3,9 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'EcoHome Seminar',
-  description: 'Learn how to create a healthier home environment for you and your loved ones.',
+  title: 'EcoHome Seminar Singapore | Healthy & Sustainable Living',
+  description: 'Join our FREE seminar in Singapore to learn how to create a healthier, non-toxic home environment. Expert advice on clean air, pure water, and chemical-free living for your family.',
+  keywords: ['healthy home singapore', 'eco-friendly seminar sg', 'sustainable living singapore', 'non-toxic home', 'air quality singapore', 'chemical-free cleaning', 'healthy lifestyle APAC'],
 };
 
 export default function RootLayout({

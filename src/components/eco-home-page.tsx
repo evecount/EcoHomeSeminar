@@ -126,7 +126,7 @@ export default function EcoHomePage() {
        <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
-            <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar</h1>
+            <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar SG</h1>
             <Button size="sm" onClick={() => heroRef.current?.scrollIntoView({ behavior: 'smooth' })} className="bg-accent text-accent-foreground hover:bg-accent/90">
               Register Now
             </Button>
@@ -143,10 +143,10 @@ export default function EcoHomePage() {
                   <HeroGraphic />
                 </div>
                 <h2 className="text-4xl md:text-6xl font-headline font-bold mb-4 text-foreground leading-tight">
-                  Create a Healthier Home for Your Loved Ones
+                  A Healthier Home for Your Family in Singapore
                 </h2>
                 <p className="text-lg md:text-xl max-w-2xl mx-auto md:mx-0 text-muted-foreground mb-8">
-                  A FREE seminar on simple, effective ways to build a non-toxic and sustainable living environment.
+                  A FREE online seminar on simple, effective ways to build a non-toxic and sustainable living environment in SG.
                 </p>
               </div>
               <div>
@@ -156,7 +156,7 @@ export default function EcoHomePage() {
                           <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
                           <h3 className="text-3xl font-headline font-bold mb-2">You're Registered!</h3>
                           <p className="text-muted-foreground mb-4">Thank you! We've sent a confirmation to your email. We look forward to seeing you at the seminar!</p>
-                          <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | 10:00 AM PST | Online</p>
+                          <p className="text-sm text-muted-foreground/80">Date: Saturday, Nov 23, 2024 | 10:00 AM SGT | Online</p>
                       </div>
                     ) : (
                       <>
@@ -244,7 +244,7 @@ export default function EcoHomePage() {
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
                     <h3 className="text-3xl font-headline font-bold mb-2">What You'll Learn</h3>
-                    <p className="text-muted-foreground max-w-2xl mx-auto">Actionable advice from leading experts in health and sustainability.</p>
+                    <p className="text-muted-foreground max-w-2xl mx-auto">Actionable advice from leading experts in health and sustainability, relevant for Singapore living.</p>
                 </div>
                 <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                     {seminarTopics.map((topic) => (
@@ -293,7 +293,7 @@ export default function EcoHomePage() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h3 className="text-3xl font-headline font-bold mb-2">Join Our Stage</h3>
-              <p className="text-muted-foreground max-w-2xl mx-auto">Are you a service-based expert ready to share your knowledge? We're looking for speakers and partners.</p>
+              <p className="text-muted-foreground max-w-2xl mx-auto">Are you a service-based expert in Singapore ready to share your knowledge? We're looking for speakers and partners.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               <Card className="p-8 flex flex-col items-start text-left bg-background">
@@ -309,7 +309,7 @@ export default function EcoHomePage() {
                     <Handshake className="w-8 h-8" />
                 </div>
                 <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
-                <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community and showcase your products or services.</p>
+                <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community in Singapore and showcase your products or services.</p>
                 <Button variant="outline">Contact Us &rarr;</Button>
               </Card>
             </div>
