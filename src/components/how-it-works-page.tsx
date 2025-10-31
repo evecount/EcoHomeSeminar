@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2 } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -444,14 +444,20 @@ export default function HowItWorksPage() {
               <p className="text-muted-foreground max-w-2xl mx-auto">Are you a service-based expert in Singapore ready to share your knowledge? We're looking for speakers and partners.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Card className="p-8 flex flex-col items-start text-left">
-                <div className="p-3 bg-accent/20 rounded-full text-accent mb-4">
-                    <Mic className="w-8 h-8" />
-                </div>
-                <h4 className="text-2xl font-headline font-bold mb-2">Apply as a Speaker</h4>
-                <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
-                <Button variant="outline" disabled>Learn More &rarr;</Button>
-              </Card>
+              <InteractiveTooltip
+                title="Speaker Applications as Market Research"
+                description="This isn't just a form; it's a data goldmine. Applications from experts reveal industry trends and identify potential brand ambassadors. An AI agent can analyze this data, enriching your knowledge base (RAG) and identifying high-value partners (ML)."
+                icon={Search}
+              >
+                <Card className="p-8 flex flex-col items-start text-left">
+                  <div className="p-3 bg-accent/20 rounded-full text-accent mb-4">
+                      <Mic className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-2xl font-headline font-bold mb-2">Apply as a Speaker</h4>
+                  <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
+                  <Button variant="outline" disabled>Learn More &rarr;</Button>
+                </Card>
+              </InteractiveTooltip>
               <Card className="p-8 flex flex-col items-start text-left">
                 <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
                     <Handshake className="w-8 h-8" />
