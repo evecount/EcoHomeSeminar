@@ -12,7 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Rocket, Bot, Zap, BrainCircuit, CheckCircle2, Search, Workflow } from 'lucide-react';
+import { Rocket, Bot, Zap, BrainCircuit, CheckCircle2, Search, Workflow, ShieldCheck, LockKeyhole, GanttChartSquare } from 'lucide-react';
 import { RoleEvolution } from './role-evolution';
 
 const contactFormSchema = z.object({
@@ -40,6 +40,24 @@ const stages = [
         description: 'Connect your AI to your sales and CRM platforms. Automate lead nurturing, schedule follow-ups, and gain deep insights into your pipeline.',
     },
 ];
+
+const securityStages = [
+    {
+        icon: ShieldCheck,
+        title: 'Secure Foundation',
+        description: 'Prevent prompt injection and secure user data from day one. All inputs are sanitized to ensure the integrity of your data and future AI models.',
+    },
+    {
+        icon: LockKeyhole,
+        title: 'Data Governance',
+        description: 'Implement strict access controls within your RAG pipeline. The AI can only access information that the specific user is authorized to see, preventing internal data leaks.',
+    },
+    {
+        icon: GanttChartSquare,
+        title: 'Agentic Auditing',
+        description: 'Enforce the Principle of Least Privilege for AI agents and maintain immutable audit trails for every action, ensuring accountability and control.',
+    },
+]
 
 const features = [
   { icon: BrainCircuit, title: 'Agentic Workflows', description: 'Deploy AI agents that can reason, interact, and perform tasks for you.' },
@@ -140,8 +158,33 @@ export default function WhitelabelPage() {
                     </div>
                 </section>
 
+                {/* Security Section */}
+                <section id="security" className="py-16 md:py-24">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-12">
+                            <h3 className="text-3xl font-headline font-bold">Security at Every Stage</h3>
+                            <p className="text-muted-foreground max-w-2xl mx-auto mt-2">We build responsible, enterprise-ready AI systems with a security-first mindset.</p>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                            {securityStages.map((stage) => (
+                                <Card key={stage.title} className="text-center p-6 bg-card border-border/80 shadow-lg">
+                                    <CardHeader className="flex flex-col items-center">
+                                        <div className="p-4 bg-accent/20 rounded-full text-accent mb-4">
+                                            <stage.icon className="w-8 h-8" />
+                                        </div>
+                                        <CardTitle className="font-headline text-2xl">{stage.title}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-muted-foreground">{stage.description}</p>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* Features Section */}
-                <section id="features" className="py-16 md:py-24">
+                <section id="features" className="py-16 md:py-24 bg-card">
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12">
                             <h3 className="text-3xl font-headline font-bold">Powerful Capabilities</h3>
@@ -150,7 +193,7 @@ export default function WhitelabelPage() {
                         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                             {features.map((feature) => (
                                 <div key={feature.title} className="flex items-start gap-4">
-                                    <div className="p-3 bg-accent/20 rounded-full text-accent mt-1">
+                                    <div className="p-3 bg-primary/20 rounded-full text-primary mt-1">
                                         <feature.icon className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -164,10 +207,10 @@ export default function WhitelabelPage() {
                 </section>
 
                 {/* Contact Section */}
-                <section id="contact" className="py-16 md:py-24 bg-card">
+                <section id="contact" className="py-16 md:py-24 bg-background">
                     <div className="container mx-auto px-4">
                         <div className="max-w-2xl mx-auto">
-                            <Card className="p-8 md:p-10 shadow-2xl bg-background">
+                            <Card className="p-8 md:p-10 shadow-2xl bg-card">
                                 {isSubmitted ? (
                                     <div className="text-center">
                                         <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
@@ -228,7 +271,7 @@ export default function WhitelabelPage() {
                 </section>
             </main>
 
-            <footer className="py-6 bg-background">
+            <footer className="py-6 bg-card">
                 <div className="container mx-auto px-4 text-center text-muted-foreground">
                     <p>&copy; {new Date().getFullYear()} AI-Powered Growth. All Rights Reserved.</p>
                 </div>
@@ -236,3 +279,5 @@ export default function WhitelabelPage() {
         </div>
     );
 }
+
+    
