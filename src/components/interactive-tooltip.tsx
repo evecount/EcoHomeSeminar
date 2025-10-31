@@ -34,16 +34,16 @@ export function InteractiveTooltip({
         className={cn(
           "absolute inset-0 z-40 transition-opacity duration-300 ease-in-out opacity-0 group-hover:opacity-100",
           "flex items-center justify-center p-4 sm:p-6",
-          "bg-background/80 backdrop-blur-sm"
+          "bg-accent/90 backdrop-blur-sm"
         )}
       >
         <div className="text-center w-full max-w-md">
            <div className="flex justify-center mb-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background/20 text-accent-foreground">
               <Icon className="h-6 w-6" />
             </div>
           </div>
-          <h4 className="font-headline text-xl font-bold text-foreground mb-2">
+          <h4 className="font-headline text-xl font-bold text-accent-foreground mb-2">
             {title}
           </h4>
 
@@ -61,7 +61,7 @@ export function InteractiveTooltip({
                 ))}
              </div>
           ) : (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-accent-foreground/90">
               {description}
             </p>
           )}
