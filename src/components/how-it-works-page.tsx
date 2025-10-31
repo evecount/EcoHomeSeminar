@@ -52,9 +52,9 @@ const speakers = [
 ];
 
 const seminarTopics = [
-    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.nea.gov.sg/our-services/pollution-control/air-pollution/indoor-air-quality' },
-    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
-    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.straitstimes.com/life/home-design/steam-cleaners-a-breath-of-fresh-air' },
+    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: '#' },
+    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: '#' },
+    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: '#' },
 ];
 
 const eventDetails = [
@@ -153,11 +153,11 @@ export default function HowItWorksPage() {
   });
 
   function onRegisterSubmit(values: z.infer<typeof registrationFormSchema>) {
-    console.log(values); // In a real app, this would submit to a backend.
-    setIsRegistered(true);
+    // This is a demo page, so we don't submit.
+    console.log("Registration form submission prevented on demo page.");
     toast({
-      title: "Registration Submitted!",
-      description: "We've received your registration details.",
+      title: "Illustrative Action",
+      description: "On a live page, this would register the user.",
     });
   }
   
@@ -247,7 +247,7 @@ export default function HowItWorksPage() {
                                     <FormItem>
                                       <FormLabel>Full Name</FormLabel>
                                       <FormControl>
-                                        <Input placeholder="Jane Doe" {...field} />
+                                        <Input placeholder="Jane Doe" {...field} disabled />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -260,7 +260,7 @@ export default function HowItWorksPage() {
                                     <FormItem>
                                       <FormLabel>Email Address</FormLabel>
                                       <FormControl>
-                                        <Input type="email" placeholder="you@example.com" {...field} />
+                                        <Input type="email" placeholder="you@example.com" {...field} disabled />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -269,7 +269,7 @@ export default function HowItWorksPage() {
                                  <p className="text-xs text-muted-foreground text-center px-4">
                                     We'll only contact you with essential communications about this one seminar. We will not share or sell your personal information.
                                 </p>
-                                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled={isPending}>
+                                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" size="lg" disabled>
                                   Complete Registration
                                 </Button>
                               </form>
@@ -343,7 +343,7 @@ export default function HowItWorksPage() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                     {seminarTopics.map((topic) => (
-                      <Link key={topic.title} href={topic.href} target="_blank" rel="noopener noreferrer" className="block text-center p-6 rounded-lg hover:bg-background transition-colors hover:shadow-lg">
+                      <div key={topic.title} className="block text-center p-6 rounded-lg bg-background transition-colors shadow-lg cursor-default">
                           <div className="flex justify-center mb-4">
                               <div className="p-4 bg-primary/20 rounded-full text-primary">
                                   <topic.icon className="w-8 h-8" />
@@ -351,7 +351,7 @@ export default function HowItWorksPage() {
                           </div>
                           <h4 className="text-xl font-headline font-semibold mb-2">{topic.title}</h4>
                           <p className="text-muted-foreground">{topic.description}</p>
-                      </Link>
+                      </div>
                     ))}
                 </div>
             </div>
@@ -365,7 +365,7 @@ export default function HowItWorksPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {speakers.map((speaker) => (
-                <Card key={speaker.name} className="text-center border-2 hover:border-primary transition-colors bg-card overflow-hidden">
+                <Card key={speaker.name} className="text-center border-2 border-transparent bg-card overflow-hidden">
                   <CardHeader className="p-0">
                     <div className="w-full h-48 flex items-center justify-center bg-primary/10">
                         {speaker.graphic}
@@ -431,7 +431,7 @@ export default function HowItWorksPage() {
                 </div>
                 <h4 className="text-2xl font-headline font-bold mb-2">Apply as a Speaker</h4>
                 <p className="text-muted-foreground mb-4 flex-grow">Share your expertise with an engaged audience of homeowners, parents, and pet owners looking to create healthier living environments.</p>
-                <Button variant="outline" onClick={() => setDialogMode('speaker')}>Learn More &rarr;</Button>
+                <Button variant="outline" disabled>Learn More &rarr;</Button>
               </Card>
               <Card className="p-8 flex flex-col items-start text-left">
                 <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
@@ -439,7 +439,7 @@ export default function HowItWorksPage() {
                 </div>
                 <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
                 <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community in Singapore and showcase your products or services.</p>
-                <Button variant="outline" onClick={() => setDialogMode('partner')}>Contact Us &rarr;</Button>
+                <Button variant="outline" disabled>Contact Us &rarr;</Button>
               </Card>
             </div>
           </div>
@@ -449,8 +449,8 @@ export default function HowItWorksPage() {
 
       <JoinDialog
         mode={dialogMode}
-        open={!!dialogMode}
-        onOpenChange={(open) => !open && setDialogMode(null)}
+        open={false}
+        onOpenChange={() => {}}
         onSubmit={handleInquirySubmit}
       />
 
@@ -462,7 +462,12 @@ export default function HowItWorksPage() {
 
       <StickyBrochureBanner
         show={showStickyBanner}
-        onOpenDialog={() => setIsBrochureDialogOpen(true)}
+        onOpenDialog={() => {
+            toast({
+                title: "Illustrative Action",
+                description: "On a live page, this would open a brochure download form.",
+            });
+        }}
       />
 
       <footer className="py-6 bg-background">
@@ -473,3 +478,5 @@ export default function HowItWorksPage() {
     </div>
   );
 }
+
+    
