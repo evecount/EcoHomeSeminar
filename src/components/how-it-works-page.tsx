@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -58,7 +58,11 @@ const seminarTopics = [
 ];
 
 const eventDetails = [
-  { icon: Clock, label: "Duration", value: "1 Hour" },
+  { icon: Clock, label: "Duration", value: "1 Hour", tooltip: {
+      title: "A/B Testing & Lead Scoring",
+      description: "Is a 1-hour seminar more appealing than 90 minutes? A/B test this simple detail to see what converts better. This data becomes a feature in an ML model to score leads, prioritizing those who match the profile of your ideal attendee.",
+      icon: TestTube2,
+  } },
   { icon: UsersRound, label: "Speakers", value: "3 Experts" },
   { icon: MapPin, label: "Venue", value: "Central Singapore" },
   { icon: Coffee, label: "Reception", value: "Tea Provided" },
@@ -287,11 +291,26 @@ export default function HowItWorksPage() {
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               {eventDetails.map((detail) => (
-                <div key={detail.label} className="flex flex-col items-center">
-                  <detail.icon className="w-8 h-8 mb-2 opacity-80" />
-                  <p className="text-sm uppercase font-bold tracking-wider opacity-80">{detail.label}</p>
-                  <p className="text-xl font-headline font-semibold">{detail.value}</p>
-                </div>
+                detail.tooltip ? (
+                  <InteractiveTooltip
+                    key={detail.label}
+                    title={detail.tooltip.title}
+                    description={detail.tooltip.description}
+                    icon={detail.tooltip.icon}
+                  >
+                    <div className="flex flex-col items-center">
+                      <detail.icon className="w-8 h-8 mb-2 opacity-80" />
+                      <p className="text-sm uppercase font-bold tracking-wider opacity-80">{detail.label}</p>
+                      <p className="text-xl font-headline font-semibold">{detail.value}</p>
+                    </div>
+                  </InteractiveTooltip>
+                ) : (
+                  <div key={detail.label} className="flex flex-col items-center">
+                    <detail.icon className="w-8 h-8 mb-2 opacity-80" />
+                    <p className="text-sm uppercase font-bold tracking-wider opacity-80">{detail.label}</p>
+                    <p className="text-xl font-headline font-semibold">{detail.value}</p>
+                  </div>
+                )
               ))}
             </div>
           </div>

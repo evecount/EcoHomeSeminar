@@ -58,7 +58,7 @@ export function InteractiveTooltip({
       {/* Tooltip content */}
       <div
         className={cn(
-          "absolute z-50 w-72 rounded-lg bg-background p-4 shadow-2xl transition-all duration-300 ease-in-out",
+          "absolute z-[60] w-72 rounded-lg bg-background p-4 shadow-2xl transition-all duration-300 ease-in-out",
           "transform-gpu",
           positionClasses[position],
           isOpen
@@ -85,3 +85,5 @@ export function InteractiveTooltip({
     </div>
   );
 }
+
+    
