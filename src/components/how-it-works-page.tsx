@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search, Link2 } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search, Link2, MessageSquareQuote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -382,24 +382,30 @@ export default function HowItWorksPage() {
               <h3 className="text-3xl font-headline font-bold mb-2">Meet Your Experts</h3>
               <p className="text-muted-foreground">Learn from the best in the industry.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {speakers.map((speaker) => (
-                <Card key={speaker.name} className="text-center border-2 border-transparent bg-card overflow-hidden">
-                  <CardHeader className="p-0">
-                    <div className="w-full h-48 flex items-center justify-center bg-primary/10">
-                        {speaker.graphic}
-                    </div>
-                     <div className="p-6">
-                        <CardTitle className="font-headline text-2xl">{speaker.name}</CardTitle>
-                        <CardDescription className="text-accent font-semibold">{speaker.title}</CardDescription>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{speaker.bio}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <InteractiveTooltip
+                title="Messaging Strategy & Content Generation"
+                description="This isn't just a gallery; it's a testing ground. An ML model can analyze which speaker profiles convert best, informing your core messaging. A RAG pipeline can then use the bios of your most popular experts to generate new, highly-relevant content ideas for blog posts or social media."
+                icon={MessageSquareQuote}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {speakers.map((speaker) => (
+                  <Card key={speaker.name} className="text-center border-2 border-transparent bg-card overflow-hidden">
+                    <CardHeader className="p-0">
+                      <div className="w-full h-48 flex items-center justify-center bg-primary/10">
+                          {speaker.graphic}
+                      </div>
+                      <div className="p-6">
+                          <CardTitle className="font-headline text-2xl">{speaker.name}</CardTitle>
+                          <CardDescription className="text-accent font-semibold">{speaker.title}</CardDescription>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">{speaker.bio}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </InteractiveTooltip>
           </div>
         </section>
 
@@ -509,5 +515,3 @@ export default function HowItWorksPage() {
     </div>
   );
 }
-
-    
