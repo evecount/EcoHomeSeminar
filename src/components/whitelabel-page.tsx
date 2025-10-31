@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Rocket, Bot, Zap, BrainCircuit, CheckCircle2, Search, Workflow } from 'lucide-react';
+import { RoleEvolution } from './role-evolution';
 
 const contactFormSchema = z.object({
   companyName: z.string().min(2, { message: 'Company name must be at least 2 characters.' }),
@@ -101,8 +102,21 @@ export default function WhitelabelPage() {
                     </div>
                 </section>
 
+                {/* Role Evolution Section */}
+                <section id="role-evolution" className="py-16 md:py-24">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-12 md:mb-16">
+                            <h3 className="text-3xl md:text-4xl font-headline font-bold">Everyone is an ML Architect</h3>
+                            <p className="text-muted-foreground max-w-3xl mx-auto mt-2">
+                                AI doesn't replace great people—it gives them superpowers. By learning to think strategically about the data you already have, your existing team can evolve into a force of AI-driven growth.
+                            </p>
+                        </div>
+                        <RoleEvolution />
+                    </div>
+                </section>
+
                 {/* How It Works Section */}
-                <section id="how-it-works" className="py-16 md:py-24">
+                <section id="how-it-works" className="py-16 md:py-24 bg-card">
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12">
                             <h3 className="text-3xl font-headline font-bold">Your Journey to AI Automation</h3>
@@ -110,7 +124,7 @@ export default function WhitelabelPage() {
                         </div>
                         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                             {stages.map((stage) => (
-                                <Card key={stage.title} className="text-center p-6 bg-card border-0 shadow-lg">
+                                <Card key={stage.title} className="text-center p-6 bg-background border-0 shadow-lg">
                                     <CardHeader className="flex flex-col items-center">
                                         <div className="p-4 bg-primary/20 rounded-full text-primary mb-4">
                                             <stage.icon className="w-8 h-8" />
@@ -127,7 +141,7 @@ export default function WhitelabelPage() {
                 </section>
 
                 {/* Features Section */}
-                <section id="features" className="py-16 md:py-24 bg-card">
+                <section id="features" className="py-16 md:py-24">
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12">
                             <h3 className="text-3xl font-headline font-bold">Powerful Capabilities</h3>
@@ -150,10 +164,10 @@ export default function WhitelabelPage() {
                 </section>
 
                 {/* Contact Section */}
-                <section id="contact" className="py-16 md:py-24">
+                <section id="contact" className="py-16 md:py-24 bg-card">
                     <div className="container mx-auto px-4">
                         <div className="max-w-2xl mx-auto">
-                            <Card className="p-8 md:p-10 shadow-2xl bg-card">
+                            <Card className="p-8 md:p-10 shadow-2xl bg-background">
                                 {isSubmitted ? (
                                     <div className="text-center">
                                         <CheckCircle2 className="mx-auto h-16 w-16 text-primary mb-4" />
