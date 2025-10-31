@@ -411,35 +411,43 @@ export default function HowItWorksPage() {
 
         <section id="technologies" className="py-16 bg-card">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <div className="inline-block bg-primary/20 text-primary p-3 rounded-full mb-4">
-                  <Zap className="w-8 h-8" />
+            <InteractiveTooltip
+              title="Product & Service Validation Engine"
+              description="This section acts as a live research panel. A/B test different products or services to gauge audience interest before a full launch. Clicks and interactions feed an ML model to predict product-market fit, enabling agile, data-driven decisions."
+              icon={TestTube2}
+            >
+              <div>
+                <div className="text-center mb-12">
+                  <div className="inline-block bg-primary/20 text-primary p-3 rounded-full mb-4">
+                      <Zap className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-3xl font-headline font-bold mb-2">Featured Technologies</h3>
+                  <p className="text-muted-foreground max-w-2xl mx-auto">Discover the innovative systems our experts will be demonstrating.</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {technologies.map((tech) => (
+                    <Card key={tech.name} className="flex flex-col text-center bg-background p-6">
+                      <CardHeader className="p-0">
+                          <div className="relative h-24 mb-4 w-full">
+                            <Image
+                                src={tech.logo.src}
+                                alt={`${tech.name} logo`}
+                                fill
+                                style={{ objectFit: 'contain' }}
+                                data-ai-hint={tech.logo.hint}
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                            />
+                          </div>
+                          <CardTitle className="font-headline text-xl mb-2">{tech.name}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-0 flex-grow">
+                        <p className="text-muted-foreground">{tech.description}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </div>
-              <h3 className="text-3xl font-headline font-bold mb-2">Featured Technologies</h3>
-              <p className="text-muted-foreground max-w-2xl mx-auto">Discover the innovative systems our experts will be demonstrating.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {technologies.map((tech) => (
-                <Card key={tech.name} className="flex flex-col text-center bg-background p-6">
-                   <CardHeader className="p-0">
-                      <div className="relative h-24 mb-4 w-full">
-                        <Image
-                            src={tech.logo.src}
-                            alt={`${tech.name} logo`}
-                            fill
-                            style={{ objectFit: 'contain' }}
-                            data-ai-hint={tech.logo.hint}
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                        />
-                      </div>
-                      <CardTitle className="font-headline text-xl mb-2">{tech.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0 flex-grow">
-                    <p className="text-muted-foreground">{tech.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            </InteractiveTooltip>
           </div>
         </section>
 
