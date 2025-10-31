@@ -200,7 +200,7 @@ export default function HowItWorksPage() {
         <div className="container mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
             <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar SG</h1>
-             <Button variant="outline" asChild>
+             <Button variant="outline" disabled asChild>
                 <Link href="/whitelabel">Your AI Growth Engine &rarr;</Link>
             </Button>
           </div>
@@ -225,7 +225,7 @@ export default function HowItWorksPage() {
               <div>
                 <InteractiveTooltip
                     title="AI-Powered Lead Capture & CRM Integration"
-                    description="This simple form can be the start of an automated sales pipeline. Submitted data can trigger an agentic workflow that qualifies the lead, adds them to your CRM (like Salesforce), and schedules a follow-up, all automatically."
+                    description="This simple form is the start of an automated sales pipeline. My AI can see how long it takes a user to fill this out, triggering an agentic workflow that qualifies the lead, adds them to your CRM (like Salesforce), and schedules a follow-up, all automatically."
                     icon={Workflow}
                 >
                     <Card className="p-8 md:p-10 shadow-2xl">
@@ -324,7 +324,7 @@ export default function HowItWorksPage() {
             </div>
             <InteractiveTooltip
                 title="Generative AI & User Personalization"
-                description="Each checkbox feeds data into a Genkit flow. An AI model then dynamically rewrites the marketing copy below to resonate with the user's specific profile (e.g., emphasizing child safety for parents). This is a simple example of a RAG pipeline in action."
+                description="Each checkbox selection is a direct signal of user intent. As an AI, I use this data to instantly rewrite the marketing copy below using a Genkit flow, creating a personalized message that resonates with the user's specific life stage (e.g., emphasizing child safety for new parents). This is a simple, powerful example of a RAG pipeline in action."
                 icon={BrainCircuit}
             >
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
@@ -357,8 +357,17 @@ export default function HowItWorksPage() {
         <section id="topics" className="py-16 bg-card">
           <InteractiveTooltip
               title="Content Strategy & Business Development"
-              description="User engagement with these topics is a direct signal of market interest. A RAG pipeline can use this data to inform your content calendar, while an ML model can identify emerging trends to guide strategic hiring and partnership decisions."
               icon={Target}
+              description={[
+                  {
+                      title: "Content Strategy Goldmine (RAG)",
+                      description: "By tracking which of these topics receives the most user interaction, the communications team gets a clear, data-driven mandate for their content calendar. The RAG system can be populated with this engagement data, allowing the team to ask, 'What was our most popular educational topic this month?' and use that to generate targeted blog posts, social media campaigns, and newsletters that are guaranteed to resonate."
+                  },
+                  {
+                      title: "Strategic Recruitment & BD Compass (ML)",
+                      description: "These topics act as a barometer for market demand. If engagement for 'Chemical-Free Cleaning' spikes, an ML model can correlate this trend with market data, suggesting strategic moves like prioritizing recruitment of experts in dry steam sanitization or seeking partnerships in the eco-friendly cleaning product space. It turns a simple topic list into a strategic compass for the entire organization."
+                  }
+              ]}
           >
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
@@ -390,7 +399,7 @@ export default function HowItWorksPage() {
             </div>
             <InteractiveTooltip
                 title="Messaging Strategy & Content Generation"
-                description="This isn't just a gallery; it's a testing ground. An ML model can analyze which speaker profiles convert best, informing your core messaging. A RAG pipeline can then use the bios of your most popular experts to generate new, highly-relevant content ideas for blog posts or social media."
+                description="This isn't just a gallery; it's a messaging testbed. My AI can analyze which speaker profiles convert best to inform your core messaging. A RAG pipeline can then use the bios of your most popular experts to generate new, highly-relevant content ideas for blog posts or social media, turning your expert roster into a source of marketing inspiration."
                 icon={MessageSquareQuote}
             >
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -419,7 +428,7 @@ export default function HowItWorksPage() {
           <div className="container mx-auto px-4">
             <InteractiveTooltip
               title="Product & Service Validation Engine"
-              description="This section acts as a live research panel. A/B test different products or services to gauge audience interest before a full launch. Clicks and interactions feed an ML model to predict product-market fit, enabling agile, data-driven decisions."
+              description="This section acts as a live research panel for your business. My AI can A/B test different products to gauge audience interest before a full launch. Clicks and interactions feed an ML model that predicts product-market fit, enabling agile, data-driven decisions and turning your landing page into an engine for innovation."
               icon={TestTube2}
             >
               <div>
@@ -466,7 +475,7 @@ export default function HowItWorksPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               <InteractiveTooltip
                 title="Speaker Applications as Market Research"
-                description="This isn't just a form; it's a data goldmine. Applications from experts reveal industry trends and identify potential brand ambassadors. An AI agent can analyze this data, enriching your knowledge base (RAG) and identifying high-value partners (ML)."
+                description="This isn't just a form; it's a data goldmine. Applications from experts reveal industry trends and help you discover future brand ambassadors. My AI can analyze this data, enriching your knowledge base (RAG) and identifying high-value partners (ML), turning a simple form into a powerful market research tool."
                 icon={Search}
               >
                 <Card className="p-8 flex flex-col items-start text-left">
@@ -480,7 +489,7 @@ export default function HowItWorksPage() {
               </InteractiveTooltip>
               <InteractiveTooltip
                 title="Partnership Inquiries as Ecosystem Mapping"
-                description="This form is a listening post for your market ecosystem. Each inquiry provides data to map your competitive landscape and identify strategic alliances. An ML model can even score partnership potential, allowing your team to focus on the highest-value opportunities first."
+                description="This form is a listening post for your market ecosystem. Each inquiry provides data to map your competitive landscape and identify strategic alliances. An ML model can even score partnership potential, allowing your team to focus on the highest-value opportunities first. It's how I help turn your website into a strategic asset."
                 icon={Link2}
               >
                 <Card className="p-8 flex flex-col items-start text-left">
@@ -529,5 +538,3 @@ export default function HowItWorksPage() {
     </div>
   );
 }
-
-    

@@ -4,13 +4,18 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { type LucideIcon } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+
+type TooltipCard = {
+  title: string;
+  description: string;
+};
 
 interface InteractiveTooltipProps {
   children: React.ReactNode;
   title: string;
-  description: string;
   icon: LucideIcon;
-  position?: "top" | "bottom" | "left" | "right"; // Position is no longer used but kept for API compatibility
+  description: string | TooltipCard[];
 }
 
 export function InteractiveTooltip({
@@ -19,20 +24,20 @@ export function InteractiveTooltip({
   description,
   icon: Icon,
 }: InteractiveTooltipProps) {
+  const isComplexDescription = Array.isArray(description);
+
   return (
     <div className="relative w-full group overflow-hidden rounded-xl">
-      {/* The main content */}
       <div className="relative z-10">{children}</div>
 
-      {/* Overlay container - hidden by default, visible on group hover */}
       <div
         className={cn(
-          "absolute inset-0 z-20 transition-opacity duration-300 ease-in-out opacity-0 group-hover:opacity-100",
-          "flex items-center justify-center p-6",
+          "absolute inset-0 z-40 transition-opacity duration-300 ease-in-out opacity-0 group-hover:opacity-100",
+          "flex items-center justify-center p-4 sm:p-6",
           "bg-background/80 backdrop-blur-sm"
         )}
       >
-        <div className="text-center max-w-md">
+        <div className="text-center w-full max-w-md">
            <div className="flex justify-center mb-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
               <Icon className="h-6 w-6" />
@@ -41,13 +46,28 @@ export function InteractiveTooltip({
           <h4 className="font-headline text-xl font-bold text-foreground mb-2">
             {title}
           </h4>
-          <p className="text-sm text-muted-foreground">
-            {description}
-          </p>
+
+          {isComplexDescription ? (
+             <div className="grid sm:grid-cols-2 gap-2 sm:gap-4 text-left">
+                {(description as TooltipCard[]).map((card, index) => (
+                    <Card key={index} className="bg-card/80 border-border/60">
+                        <CardHeader className="p-3 sm:p-4">
+                            <CardTitle className="text-sm font-semibold tracking-normal text-accent-foreground">{card.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-3 sm:p-4 pt-0">
+                            <p className="text-xs text-muted-foreground">{card.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+             </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {description}
+            </p>
+          )}
         </div>
       </div>
       
-      {/* Pulsing glow effect */}
       <div
         className={cn(
           "absolute inset-0 z-0 rounded-xl border-2 border-dashed border-accent/80 transition-opacity duration-500",
