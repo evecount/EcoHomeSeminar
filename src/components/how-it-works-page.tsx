@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search, Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -458,14 +458,20 @@ export default function HowItWorksPage() {
                   <Button variant="outline" disabled>Learn More &rarr;</Button>
                 </Card>
               </InteractiveTooltip>
-              <Card className="p-8 flex flex-col items-start text-left">
-                <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
-                    <Handshake className="w-8 h-8" />
-                </div>
-                <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
-                <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community in Singapore and showcase your products or services.</p>
-                <Button variant="outline" disabled>Contact Us &rarr;</Button>
-              </Card>
+              <InteractiveTooltip
+                title="Partnership Inquiries as Ecosystem Mapping"
+                description="This form is a listening post for your market ecosystem. Each inquiry provides data to map your competitive landscape and identify strategic alliances. An ML model can even score partnership potential, allowing your team to focus on the highest-value opportunities first."
+                icon={Link2}
+              >
+                <Card className="p-8 flex flex-col items-start text-left">
+                  <div className="p-3 bg-primary/20 rounded-full text-primary mb-4">
+                      <Handshake className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-2xl font-headline font-bold mb-2">Become a Partner</h4>
+                  <p className="text-muted-foreground mb-4 flex-grow">Align your brand with health, sustainability, and family wellness. Connect with a dedicated community in Singapore and showcase your products or services.</p>
+                  <Button variant="outline" disabled>Contact Us &rarr;</Button>
+                </Card>
+              </InteractiveTooltip>
             </div>
           </div>
         </section>
@@ -503,3 +509,5 @@ export default function HowItWorksPage() {
     </div>
   );
 }
+
+    
