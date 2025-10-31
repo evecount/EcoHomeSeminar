@@ -40,7 +40,7 @@ export function InteractiveTooltip({
   return (
     <div className="relative w-full">
       {/* The main content that triggers the tooltip */}
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-20">{children}</div>
 
       {/* Pulsing glow effect */}
       <div
@@ -54,7 +54,7 @@ export function InteractiveTooltip({
       {/* Tooltip content */}
       <div
         className={cn(
-          "absolute z-20 w-72 rounded-lg bg-background p-4 shadow-2xl transition-all duration-300 ease-in-out",
+          "absolute z-30 w-72 rounded-lg bg-background p-4 shadow-2xl transition-all duration-300 ease-in-out",
           "transform-gpu",
           positionClasses[position],
           isOpen
