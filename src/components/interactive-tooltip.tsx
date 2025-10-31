@@ -20,16 +20,6 @@ export function InteractiveTooltip({
   icon: Icon,
   position = "top",
 }: InteractiveTooltipProps) {
-  const [isOpen, setIsOpen] = React.useState(false);
-
-  React.useEffect(() => {
-    // Automatically open the tooltip after a short delay to allow for animation
-    const timer = setTimeout(() => {
-      setIsOpen(true);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, []);
-
   const positionClasses = {
     top: "bottom-full left-1/2 -translate-x-1/2 mb-3",
     bottom: "top-full left-1/2 -translate-x-1/2 mt-3",
@@ -47,7 +37,7 @@ export function InteractiveTooltip({
         className={cn(
           "absolute inset-0 z-30 rounded-xl border-2 border-dashed border-accent/80 transition-opacity duration-500",
           "animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]",
-          isOpen ? "opacity-100" : "opacity-0"
+          "opacity-0 group-hover:opacity-100"
         )}
       />
       
@@ -61,9 +51,8 @@ export function InteractiveTooltip({
           "absolute z-[60] w-72 rounded-lg bg-background p-4 shadow-2xl transition-all duration-300 ease-in-out",
           "transform-gpu",
           positionClasses[position],
-          isOpen
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-2 pointer-events-none"
+          "opacity-0 -translate-y-2 pointer-events-none",
+          "group-hover:opacity-100 group-hover:translate-y-0"
         )}
       >
         <div className="flex items-start gap-4">
@@ -85,5 +74,3 @@ export function InteractiveTooltip({
     </div>
   );
 }
-
-    
