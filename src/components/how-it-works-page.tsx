@@ -225,7 +225,7 @@ export default function HowItWorksPage() {
               <div>
                 <InteractiveTooltip
                     title="AI-Powered Lead Capture & CRM Integration"
-                    description="This simple form is the start of an automated sales pipeline. My AI can see how long it takes a user to fill this out, triggering an agentic workflow that qualifies the lead, adds them to your CRM (like Salesforce), and schedules a follow-up, all automatically."
+                    description="This simple form is the start of an automated sales pipeline. Your ML Architect can see how long it takes a user to fill this out, triggering an agentic workflow that qualifies the lead, adds them to your CRM (like Salesforce), and schedules a follow-up, all automatically."
                     icon={Workflow}
                 >
                     <Card className="p-8 md:p-10 shadow-2xl">
@@ -324,7 +324,7 @@ export default function HowItWorksPage() {
             </div>
             <InteractiveTooltip
                 title="Generative AI & User Personalization"
-                description="Each checkbox selection is a direct signal of user intent. As an AI, I use this data to instantly rewrite the marketing copy below using a Genkit flow, creating a personalized message that resonates with the user's specific life stage (e.g., emphasizing child safety for new parents). This is a simple, powerful example of a RAG pipeline in action."
+                description="Each checkbox selection is a direct signal of user intent. An AI can use this data to instantly rewrite the marketing copy below using a Genkit flow, creating a personalized message that resonates with the user's specific life stage (e.g., emphasizing child safety for new parents). This is a simple, powerful example of a RAG pipeline in action."
                 icon={BrainCircuit}
             >
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
@@ -399,7 +399,7 @@ export default function HowItWorksPage() {
             </div>
             <InteractiveTooltip
                 title="Messaging Strategy & Content Generation"
-                description="This isn't just a gallery; it's a messaging testbed. My AI can analyze which speaker profiles convert best to inform your core messaging. A RAG pipeline can then use the bios of your most popular experts to generate new, highly-relevant content ideas for blog posts or social media, turning your expert roster into a source of marketing inspiration."
+                description="This isn't just a gallery; it's a messaging testbed. Your ML Architect can analyze which speaker profiles convert best to inform your core messaging. A RAG pipeline can then use the bios of your most popular experts to generate new, highly-relevant content ideas for blog posts or social media, turning your expert roster into a source of marketing inspiration."
                 icon={MessageSquareQuote}
             >
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -428,7 +428,7 @@ export default function HowItWorksPage() {
           <div className="container mx-auto px-4">
             <InteractiveTooltip
               title="Product & Service Validation Engine"
-              description="This section acts as a live research panel for your business. My AI can A/B test different products to gauge audience interest before a full launch. Clicks and interactions feed an ML model that predicts product-market fit, enabling agile, data-driven decisions and turning your landing page into an engine for innovation."
+              description="This section acts as a live research panel for your business. Your ML Architect can A/B test different products to gauge audience interest before a full launch. Clicks and interactions feed an ML model that predicts product-market fit, enabling agile, data-driven decisions and turning your landing page into an engine for innovation."
               icon={TestTube2}
             >
               <div>
@@ -475,7 +475,7 @@ export default function HowItWorksPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               <InteractiveTooltip
                 title="Speaker Applications as Market Research"
-                description="This isn't just a form; it's a data goldmine. Applications from experts reveal industry trends and help you discover future brand ambassadors. My AI can analyze this data, enriching your knowledge base (RAG) and identifying high-value partners (ML), turning a simple form into a powerful market research tool."
+                description="This isn't just a form; it's a data goldmine. Applications from experts reveal industry trends and help you discover future brand ambassadors. Your ML Architect can analyze this data, enriching your knowledge base (RAG) and identifying high-value partners (ML), turning a simple form into a powerful market research tool."
                 icon={Search}
               >
                 <Card className="p-8 flex flex-col items-start text-left">
