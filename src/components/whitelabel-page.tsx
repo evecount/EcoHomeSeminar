@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -93,8 +94,8 @@ export default function WhitelabelPage() {
                             <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
                                 Get Started
                             </Button>
-                            <Button size="lg" variant="outline" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>
-                                Learn More
+                            <Button size="lg" variant="outline" asChild>
+                                <Link href="/howitworks">See It In Action</Link>
                             </Button>
                         </div>
                     </div>
