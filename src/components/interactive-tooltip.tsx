@@ -38,7 +38,7 @@ export function InteractiveTooltip({
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full group">
       {/* The main content that triggers the tooltip */}
       <div className="relative z-40">{children}</div>
 
@@ -50,6 +50,10 @@ export function InteractiveTooltip({
           isOpen ? "opacity-100" : "opacity-0"
         )}
       />
+      
+      {/* Hover overlay */}
+      <div className="absolute inset-0 z-30 rounded-xl bg-accent/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
 
       {/* Tooltip content */}
       <div
