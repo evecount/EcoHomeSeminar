@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
-import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search, Link2, MessageSquareQuote } from 'lucide-react';
+import { Leaf, Droplets, Sparkles, Home, Baby, PawPrint, Users, CheckCircle2, Mic, Handshake, Zap, Clock, UsersRound, MapPin, Presentation, Coffee, BrainCircuit, Workflow, TestTube2, Search, Link2, MessageSquareQuote, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -355,6 +355,11 @@ export default function HowItWorksPage() {
         </section>
         
         <section id="topics" className="py-16 bg-card">
+          <InteractiveTooltip
+              title="Content Strategy & Business Development"
+              description="User engagement with these topics is a direct signal of market interest. A RAG pipeline can use this data to inform your content calendar, while an ML model can identify emerging trends to guide strategic hiring and partnership decisions."
+              icon={Target}
+          >
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
                     <h3 className="text-3xl font-headline font-bold mb-2">What You'll Learn</h3>
@@ -374,6 +379,7 @@ export default function HowItWorksPage() {
                     ))}
                 </div>
             </div>
+          </InteractiveTooltip>
         </section>
 
         <section id="speakers" className="py-16 bg-background">
