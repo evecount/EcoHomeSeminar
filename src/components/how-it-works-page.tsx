@@ -52,9 +52,9 @@ const speakers = [
 ];
 
 const seminarTopics = [
-    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: '#' },
-    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: '#' },
-    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: '#' },
+    { icon: Leaf, title: 'Healthier Air', description: 'Techniques to improve indoor air quality and reduce allergens.', href: 'https://www.nea.gov.sg/our-services/pollution-control/air-pollution/indoor-air-quality' },
+    { icon: Droplets, title: 'Enriched Water', description: "Discover the benefits of hydrogen-enriched water and how it can contribute to your family's wellness.", href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5731988/' },
+    { icon: Sparkles, title: 'Chemical-Free Cleaning', description: 'Learn to sanitize kitchens and bathrooms with dry steam, eliminating harsh chemicals.', href: 'https://www.straitstimes.com/life/home-design/steam-cleaners-a-breath-of-fresh-air' },
 ];
 
 const eventDetails = [
@@ -200,7 +200,7 @@ export default function HowItWorksPage() {
         <div className="container mx-auto px-4">
           <div className="flex h-16 items-center justify-between">
             <h1 className="text-xl font-bold text-primary font-headline">EcoHome Seminar SG</h1>
-             <Button variant="outline" disabled asChild>
+             <Button variant="outline" asChild>
                 <Link href="/whitelabel">Your AI Growth Engine &rarr;</Link>
             </Button>
           </div>
@@ -538,5 +538,3 @@ export default function HowItWorksPage() {
     </div>
   );
 }
-
-    
