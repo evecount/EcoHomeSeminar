@@ -131,7 +131,7 @@ export default function WhitelabelPage() {
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12">
                             <h3 className="text-3xl font-headline font-bold">Powerful Capabilities</h3>
-                            <p className="text-muted-foreground max-w-2xl mx-auto mt-2">The essential building blocks for modern, AI-native applications.</p>
+                            <p className="text-muted-foreground max-w-3xl mx-auto mt-2">The essential building blocks for modern, AI-native applications. Remember: the data your team already understands and collects is the fuel for your company's AI engine.</p>
                         </div>
                         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
                             {features.map((feature) => (
