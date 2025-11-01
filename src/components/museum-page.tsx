@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { InteractiveTooltip } from './interactive-tooltip';
-import { BarChart, Bot, BrainCircuit, CalendarCheck, FileText, GanttChartSquare, Handshake, HeartHandshake, LockKeyhole, ShieldCheck, Sparkles, Target, Trophy, Users, Workflow } from 'lucide-react';
+import { Bot, BrainCircuit, CalendarCheck, Handshake, Target, Trophy, Users, Workflow } from 'lucide-react';
 
 const coreConcepts = [
     {
